@@ -3525,12 +3525,13 @@ export const resources: ResourceDef[] = [
       {
         name: 'currency',
         type: 'string',
-        description: 'Currency of the account (USD, USDT)',
+        description: 'Currency of the account (USD, USDT, USDC)',
       },
       {
         name: 'network',
         type: 'string',
-        description: 'Blockchain network of the wallet (polygon; required for evm_address)',
+        description:
+          'Blockchain network of the wallet (polygon, ethereum, bsc; required for evm_address)',
       },
     ],
     listFlags: [...CURSOR_FLAGS],
@@ -3549,7 +3550,14 @@ export const resources: ResourceDef[] = [
         name: 'direction',
         type: 'string',
         required: true,
-        description: 'Currencies to convert (mx_to_usd, usd_to_mx, mx_to_usdt, usdt_to_mx)',
+        description:
+          'Currencies to convert (mx_to_usd, usd_to_mx, mx_to_usdt, usdt_to_mx, mx_to_usdc, usdc_to_mx)',
+      },
+      {
+        name: 'network',
+        type: 'string',
+        description:
+          'Blockchain network of the USDT or USDC (polygon, ethereum, bsc; only for USDT and USDC directions)',
       },
       {
         name: 'source-amount',
@@ -3579,13 +3587,13 @@ export const resources: ResourceDef[] = [
         name: 'beneficiary-id',
         type: 'string',
         description:
-          'ID of the active beneficiary that receives the funds (required for mx_to_usd and mx_to_usdt)',
+          'ID of the active beneficiary that receives the funds (required for mx_to_usd, mx_to_usdt and mx_to_usdc)',
       },
       {
         name: 'network',
         type: 'string',
         description:
-          'Blockchain network where the payer sends USDT (polygon; required for usdt_to_mx)',
+          'Blockchain network where the payer sends USDT or USDC (polygon, ethereum, bsc; required for usdt_to_mx and usdc_to_mx)',
       },
       {
         name: 'reference',
@@ -3611,7 +3619,7 @@ export const resources: ResourceDef[] = [
         name: 'cancel',
         idempotencyKey: true,
         sdkMethod: 'cancel',
-        description: 'Cancel a usdt_to_mx transfer that is waiting for its USDT',
+        description: 'Cancel a usdt_to_mx or usdc_to_mx transfer that is waiting for its funds',
         confirm: true,
         successMessage: "{resource} '{id}' canceled",
       },
