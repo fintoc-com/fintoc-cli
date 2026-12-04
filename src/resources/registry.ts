@@ -1637,6 +1637,12 @@ export const resources: ResourceDef[] = [
         description: 'Offer the customer to save their payment method (disabled, enabled)',
       },
       {
+        name: 'set-as-default',
+        type: 'string',
+        description:
+          "Make the saved payment method the customer's default (disabled, enabled; payment flow only)",
+      },
+      {
         name: 'success-url',
         type: 'string',
         description: 'Redirect URL after successful payment',
@@ -1797,6 +1803,12 @@ export const resources: ResourceDef[] = [
         type: 'string',
         nestedPath: 'payment_method_options.mx_direct_debit.interval',
         description: 'Period of the maximum debit (week, month, year)',
+      },
+      {
+        name: 'mx-direct-debit-interval-count',
+        type: 'integer',
+        nestedPath: 'payment_method_options.mx_direct_debit.interval_count',
+        description: 'Number of intervals in each period of the maximum debit (e.g., 2)',
       },
       {
         name: 'bank-transfer-reference-number',
@@ -2409,6 +2421,13 @@ export const resources: ResourceDef[] = [
         required: true,
         description: 'Period of the maximum debit (week, month, year)',
         nestedPath: 'mx_direct_debit.interval',
+      },
+      {
+        name: 'mx-direct-debit-interval-count',
+        type: 'integer',
+        description:
+          'Number of intervals in each period of the maximum debit (e.g., 2; required by the API)',
+        nestedPath: 'mx_direct_debit.interval_count',
       },
       {
         name: 'mx-direct-debit-max-amount',
