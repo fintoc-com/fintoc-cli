@@ -1854,7 +1854,7 @@ export const resources: ResourceDef[] = [
     cliCommand: 'customers',
     sdkMethod: 'customers',
     sdkNamespace: 'v2',
-    verbs: ['create', 'get', 'list'],
+    verbs: ['create', 'get', 'list', 'update'],
     priorityColumns: ['id', 'name', 'email', 'tax_id.value', 'created_at'],
     createFlags: [
       { name: 'name', type: 'string', description: 'Customer full name or business name' },
@@ -1915,6 +1915,18 @@ export const resources: ResourceDef[] = [
         type: 'string',
         nestedPath: 'address.country',
         description: 'Country (ISO 3166-1 alpha-2)',
+      },
+      {
+        name: 'metadata',
+        type: 'map',
+        description: 'Metadata to attach',
+      },
+    ],
+    updateFlags: [
+      {
+        name: 'default-payment-method',
+        type: 'string',
+        description: 'ID of the payment method to charge by default',
       },
       {
         name: 'metadata',
@@ -2435,6 +2447,13 @@ export const resources: ResourceDef[] = [
         required: true,
         description: 'Maximum debit per interval in the smallest currency unit',
         nestedPath: 'mx_direct_debit.max_amount',
+      },
+      {
+        name: 'mx-direct-debit-expires-at',
+        type: 'string',
+        description:
+          'When the mandate stops authorizing charges (ISO 8601 date or datetime; never expires if omitted)',
+        nestedPath: 'mx_direct_debit.expires_at',
       },
       {
         name: 'mx-direct-debit-account-holder-name',
@@ -3034,6 +3053,27 @@ export const resources: ResourceDef[] = [
           },
         ],
         priorityColumns: ['id', 'object', 'amount', 'currency', 'status', 'created_at'],
+      },
+      {
+        name: 'items',
+        sdkMethod: 'listItems',
+        description: 'List the items that make up the net amount of a payout',
+        kind: 'list',
+        flags: [
+          ...PAGE_FLAGS,
+          {
+            name: 'resource-id',
+            type: 'string',
+            description: 'Filter by the ID of the resource behind the item',
+          },
+          {
+            name: 'resource-type',
+            type: 'string[]',
+            description:
+              'Filter by resource type (adjustment, chargeback, chargeback_adjustment, payment_intent, refund, refund_adjustment)',
+          },
+        ],
+        priorityColumns: ['id', 'resource_type', 'resource_id', 'amount', 'fee', 'net'],
       },
     ],
   },
@@ -3649,6 +3689,14 @@ export const resources: ResourceDef[] = [
         description:
           'Simulate the credit of the pesos of a usd_to_mx or usdt_to_mx transfer (test mode)',
         successMessage: "Credit of {resource} '{id}' simulated",
+      },
+      {
+        name: 'simulate_deposit',
+        idempotencyKey: true,
+        sdkMethod: 'simulateDeposit',
+        description:
+          'Simulate the deposit of the crypto of a usdt_to_mx or usdc_to_mx transfer (test mode)',
+        successMessage: "Deposit of {resource} '{id}' simulated",
       },
     ],
   },
