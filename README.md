@@ -98,7 +98,7 @@ Resources follow the pattern `fintoc [v2] <resource> <action> [args] [flags]`. A
 | `invoices`                     | get, list                                                                                                                                    |
 | `tax_returns`                  | get, list                                                                                                                                    |
 | `refresh_intents`              | create, get, list                                                                                                                            |
-| `payouts`                      | get, list, resources                                                                                                                         |
+| `payouts`                      | get, list, resources, items                                                                                                                  |
 | `institutions`                 | list                                                                                                                                         |
 | `link_intents`                 | create                                                                                                                                       |
 | `tax_statements`               | get, list                                                                                                                                    |
@@ -108,7 +108,7 @@ Resources follow the pattern `fintoc [v2] <resource> <action> [args] [flags]`. A
 | `v2 account_numbers`           | create, get, list, update, delete, certificate                                                                                               |
 | `v2 movements`                 | get, list                                                                                                                                    |
 | `v2 checkout_sessions`         | create, get, list, expire, confirm                                                                                                           |
-| `v2 customers`                 | create, get, list                                                                                                                            |
+| `v2 customers`                 | create, get, list, update                                                                                                                    |
 | `v2 entities`                  | create, get, list, settlement_account                                                                                                        |
 | `v2 onboardings`               | create, get, list, submit, upload_document, add_document, delete_document, upload_shareholder_document, upload_legal_representative_document |
 | `v2 payment_intents`           | create, get, list, cancel, voucher_url, check_eligibility                                                                                    |
@@ -126,7 +126,7 @@ Resources follow the pattern `fintoc [v2] <resource> <action> [args] [flags]`. A
 | `v2 simulate`                  | receive_transfer                                                                                                                             |
 | `v2 crossborder_beneficiaries` | create, get, list, delete                                                                                                                    |
 | `v2 crossborder_quotes`        | create, get                                                                                                                                  |
-| `v2 crossborder_transfers`     | create, get, list, cancel, simulate_credit                                                                                                   |
+| `v2 crossborder_transfers`     | create, get, list, cancel, simulate_credit, simulate_deposit                                                                                 |
 
 `organizations create` preserves the published `--products <json>` and `--metadata <json>` flags. Updating organizations requires a future SDK release; fintoc 1.31.0 only supports creation.
 
