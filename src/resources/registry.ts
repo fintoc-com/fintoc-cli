@@ -3522,7 +3522,7 @@ export const resources: ResourceDef[] = [
         type: 'string',
         required: true,
         description:
-          'Account number of the beneficiary (4 to 17 digits for us_aba, wallet address for evm_address)',
+          'Account number of the beneficiary (4 to 17 digits for us_aba, 6 to 34 digits for cn_hk_bank, wallet address for evm_address)',
       },
       {
         name: 'routing-number',
@@ -3532,14 +3532,14 @@ export const resources: ResourceDef[] = [
       {
         name: 'bank-name',
         type: 'string',
-        description: 'Name of the bank that holds the account (required for us_aba)',
+        description: 'Name of the bank that holds the account (required for us_aba and cn_hk_bank)',
       },
       {
         name: 'address-street-line1',
         type: 'string',
         nestedPath: 'address.street_line1',
         description:
-          'First line of the account holder street address, in the United States (required for us_aba)',
+          'First line of the account holder street address, in the country of the account (required for us_aba and cn_hk_bank)',
       },
       {
         name: 'address-street-line2',
@@ -3551,7 +3551,7 @@ export const resources: ResourceDef[] = [
         name: 'address-city',
         type: 'string',
         nestedPath: 'address.city',
-        description: 'City of the account holder address (required for us_aba)',
+        description: 'City of the account holder address (required for us_aba and cn_hk_bank)',
       },
       {
         name: 'address-state',
@@ -3563,23 +3563,25 @@ export const resources: ResourceDef[] = [
         name: 'address-postal-code',
         type: 'string',
         nestedPath: 'address.postal_code',
-        description: 'Postal code of the account holder address (required for us_aba)',
+        description:
+          'Postal code of the account holder address (required for us_aba, and for cn_hk_bank in CN)',
       },
       {
         name: 'address-country',
         type: 'string',
         nestedPath: 'address.country',
-        description: 'Country of the account holder address (US)',
+        description:
+          'Country of the account holder address (US, CN, HK; defaults to the country of the account)',
       },
       {
         name: 'account-scheme',
         type: 'string',
-        description: 'Scheme of the account (us_aba, evm_address)',
+        description: 'Scheme of the account (us_aba, evm_address, cn_hk_bank)',
       },
       {
         name: 'country',
         type: 'string',
-        description: 'Country of the account (US)',
+        description: 'Country of the account (US, CN, HK; CN or HK required for cn_hk_bank)',
       },
       {
         name: 'currency',
@@ -3591,6 +3593,22 @@ export const resources: ResourceDef[] = [
         type: 'string',
         description:
           'Blockchain network of the wallet (polygon, ethereum, bsc; required for evm_address)',
+      },
+      {
+        name: 'bank-account-type',
+        type: 'string',
+        description: 'Type of the bank account (checking, savings; required for cn_hk_bank)',
+      },
+      {
+        name: 'payout-rail',
+        type: 'string',
+        description: 'Rail that delivers the payment (local, swift; required for cn_hk_bank)',
+      },
+      {
+        name: 'bic',
+        type: 'string',
+        description:
+          'BIC of the bank, with 8 or 11 characters (e.g., BKCHCNBJ; required for swift)',
       },
     ],
     listFlags: [...CURSOR_FLAGS],
@@ -3621,8 +3639,20 @@ export const resources: ResourceDef[] = [
       {
         name: 'source-amount',
         type: 'integer',
-        required: true,
-        description: 'Amount to convert in the smallest unit of the source currency',
+        description:
+          'Amount to convert in the smallest unit of the source currency (required without target-amount)',
+      },
+      {
+        name: 'target-amount',
+        type: 'integer',
+        description:
+          'Amount the beneficiary receives in USD cents (mx_to_usd only; requires beneficiary-id)',
+      },
+      {
+        name: 'beneficiary-id',
+        type: 'string',
+        description:
+          'ID of the active cn_hk_bank beneficiary that receives the target amount (required with target-amount)',
       },
     ],
   },
@@ -3658,6 +3688,12 @@ export const resources: ResourceDef[] = [
         name: 'reference',
         type: 'string',
         description: 'Reference of the transfer (up to 140 characters)',
+      },
+      {
+        name: 'invoice-id',
+        type: 'string',
+        description:
+          'ID of the invoice that supports the transfer (required for quotes locked by target amount)',
       },
     ],
     listFlags: [
