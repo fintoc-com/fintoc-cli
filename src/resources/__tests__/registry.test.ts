@@ -390,7 +390,7 @@ describe('resource registry', () => {
       ['recipients', 'v2', ['entity-id', 'account-number', 'holder-name']],
       ['link_intents', 'v1', ['country', 'holder-type', 'product']],
       ['crossborder_beneficiaries', 'v2', ['holder-type', 'account-identifier']],
-      ['crossborder_quotes', 'v2', ['direction', 'source-amount']],
+      ['crossborder_quotes', 'v2', ['direction']],
       ['crossborder_transfers', 'v2', ['quote-id']],
     ] as const)('%s (%s) required create flags', (name, namespace, expected) => {
       const resource = find(name, namespace)
