@@ -1640,7 +1640,7 @@ export const resources: ResourceDef[] = [
         name: 'set-as-default',
         type: 'string',
         description:
-          "Make the saved payment method the customer's default (disabled, enabled; payment flow only)",
+          "Make the saved payment method the customer's default (disabled, enabled; payment and setup flows only)",
       },
       {
         name: 'success-url',
@@ -1661,7 +1661,7 @@ export const resources: ResourceDef[] = [
         name: 'ui-mode',
         type: 'string',
         description:
-          'UI mode for payment and setup flow sessions (embedded, fields; fields in test mode only)',
+          'UI mode for payment and setup flow sessions (embedded, fields; fields in Chile only)',
       },
       {
         name: 'business-profile-tax-id',
