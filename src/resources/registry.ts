@@ -2476,8 +2476,14 @@ export const resources: ResourceDef[] = [
       {
         name: 'mx-direct-debit-account-holder-rfc',
         type: 'string',
-        description: 'Account holder RFC (defaults to the customer)',
+        description: 'Account holder RFC (defaults to the customer without curp)',
         nestedPath: 'mx_direct_debit.account_holder.rfc',
+      },
+      {
+        name: 'mx-direct-debit-account-holder-curp',
+        type: 'string',
+        description: 'Account holder CURP (instead of rfc; no default from the customer)',
+        nestedPath: 'mx_direct_debit.account_holder.curp',
       },
     ],
     createFiles: [
@@ -2739,7 +2745,8 @@ export const resources: ResourceDef[] = [
       {
         name: 'default-payment-method',
         type: 'string',
-        description: 'Payment method charged when the invoice is finalized',
+        description:
+          "Payment method charged when the invoice is finalized (defaults to the customer's with charge_automatically)",
       },
       {
         name: 'business-profile-tax-id',
@@ -2790,7 +2797,8 @@ export const resources: ResourceDef[] = [
           {
             name: 'payment-method',
             type: 'string',
-            description: "ID of the payment method to charge (defaults to the invoice's)",
+            description:
+              "ID of the payment method to charge (defaults to the invoice's, then the subscription's, then the customer's)",
           },
           {
             name: 'external-payment',
@@ -3682,7 +3690,7 @@ export const resources: ResourceDef[] = [
         name: 'network',
         type: 'string',
         description:
-          'Blockchain network where the payer sends USDT or USDC (polygon, ethereum, bsc; required for usdt_to_mx and usdc_to_mx)',
+          "Blockchain network where the payer sends USDT or USDC (polygon, ethereum, bsc; only for usdt_to_mx and usdc_to_mx; defaults to the quote's)",
       },
       {
         name: 'reference',
