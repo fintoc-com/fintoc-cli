@@ -3636,7 +3636,7 @@ export const resources: ResourceDef[] = [
         type: 'string',
         required: true,
         description:
-          'Currencies to convert (mx_to_usd, usd_to_mx, mx_to_usdt, usdt_to_mx, mx_to_usdc, usdc_to_mx)',
+          'Currencies to convert (mx_to_usd, mx_to_cn_hk, usd_to_mx, mx_to_usdt, usdt_to_mx, mx_to_usdc, usdc_to_mx)',
       },
       {
         name: 'network',
@@ -3648,19 +3648,19 @@ export const resources: ResourceDef[] = [
         name: 'source-amount',
         type: 'integer',
         description:
-          'Amount to convert in the smallest unit of the source currency (required without target-amount)',
+          'Amount to convert in the smallest unit of the source currency (required without target-amount; not accepted for mx_to_cn_hk)',
       },
       {
         name: 'target-amount',
         type: 'integer',
         description:
-          'Amount the beneficiary receives in USD cents (mx_to_usd only; requires beneficiary-id)',
+          'Amount to receive in the smallest unit of the target currency (mx_to_usd, mx_to_cn_hk and usd_to_mx; required for mx_to_cn_hk; requires beneficiary-id for mx_to_usd and mx_to_cn_hk)',
       },
       {
         name: 'beneficiary-id',
         type: 'string',
         description:
-          'ID of the active cn_hk_bank beneficiary that receives the target amount (required with target-amount)',
+          'ID of the active cn_hk_bank beneficiary that receives the target amount (required for mx_to_cn_hk, and for mx_to_usd with target-amount)',
       },
     ],
   },
@@ -3684,7 +3684,7 @@ export const resources: ResourceDef[] = [
         name: 'beneficiary-id',
         type: 'string',
         description:
-          'ID of the active beneficiary that receives the funds (required for mx_to_usd, mx_to_usdt and mx_to_usdc)',
+          'ID of the active beneficiary that receives the funds (required for mx_to_usd, mx_to_cn_hk, mx_to_usdt and mx_to_usdc)',
       },
       {
         name: 'network',
@@ -3701,7 +3701,7 @@ export const resources: ResourceDef[] = [
         name: 'invoice-id',
         type: 'string',
         description:
-          'ID of the invoice that supports the transfer (required for quotes locked by target amount)',
+          'ID of the invoice that supports the transfer (required for mx_to_cn_hk; not accepted otherwise)',
       },
     ],
     listFlags: [
@@ -3714,7 +3714,7 @@ export const resources: ResourceDef[] = [
       {
         name: 'direction',
         type: 'string',
-        description: 'Filter by direction (mx_to_usd, usd_to_mx)',
+        description: 'Filter by direction (mx_to_usd, mx_to_cn_hk, usd_to_mx)',
       },
     ],
     actions: [
@@ -3722,7 +3722,8 @@ export const resources: ResourceDef[] = [
         name: 'cancel',
         idempotencyKey: true,
         sdkMethod: 'cancel',
-        description: 'Cancel a usdt_to_mx or usdc_to_mx transfer that is waiting for its funds',
+        description:
+          'Cancel a transfer that is waiting for its funds (mx_to_usd, mx_to_usdt, mx_to_usdc, usdt_to_mx, usdc_to_mx)',
         confirm: true,
         successMessage: "{resource} '{id}' canceled",
       },
