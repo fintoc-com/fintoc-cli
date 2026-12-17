@@ -2495,17 +2495,17 @@ export const resources: ResourceDef[] = [
       {
         field: 'mx_direct_debit.consent_documents.selfie',
         required: true,
-        description: 'Photo of the holder with their ID',
+        description: 'Photo of the holder with their ID (JPEG or PNG)',
       },
       {
         field: 'mx_direct_debit.consent_documents.id_front',
         required: true,
-        description: 'Front of the holder ID',
+        description: 'Front of the holder ID (JPEG or PNG)',
       },
       {
         field: 'mx_direct_debit.consent_documents.id_back',
         required: true,
-        description: 'Back of the holder ID',
+        description: 'Back of the holder ID (JPEG or PNG)',
       },
     ],
     actions: [
@@ -3530,7 +3530,7 @@ export const resources: ResourceDef[] = [
         type: 'string',
         required: true,
         description:
-          'Account number of the beneficiary (4 to 17 digits for us_aba, 6 to 34 digits for cn_hk_bank, wallet address for evm_address)',
+          'Account number of the beneficiary (4 to 17 digits for us_aba, 6 to 34 digits for cn_hk_bank, wallet address for evm_address, IBAN for iban)',
       },
       {
         name: 'routing-number',
@@ -3540,7 +3540,8 @@ export const resources: ResourceDef[] = [
       {
         name: 'bank-name',
         type: 'string',
-        description: 'Name of the bank that holds the account (required for us_aba and cn_hk_bank)',
+        description:
+          'Name of the bank that holds the account (required for us_aba, cn_hk_bank and iban)',
       },
       {
         name: 'address-street-line1',
@@ -3584,17 +3585,18 @@ export const resources: ResourceDef[] = [
       {
         name: 'account-scheme',
         type: 'string',
-        description: 'Scheme of the account (us_aba, evm_address, cn_hk_bank)',
+        description: 'Scheme of the account (us_aba, evm_address, cn_hk_bank, iban)',
       },
       {
         name: 'country',
         type: 'string',
-        description: 'Country of the account (US, CN, HK; CN or HK required for cn_hk_bank)',
+        description:
+          'Country of the account (US, CN, HK, or a euro zone country such as DE, ES, FR; CN or HK required for cn_hk_bank, the IBAN country required for iban)',
       },
       {
         name: 'currency',
         type: 'string',
-        description: 'Currency of the account (USD, USDT, USDC)',
+        description: 'Currency of the account (USD, EUR, USDT, USDC)',
       },
       {
         name: 'network',
@@ -3616,7 +3618,7 @@ export const resources: ResourceDef[] = [
         name: 'bic',
         type: 'string',
         description:
-          'BIC of the bank, with 8 or 11 characters (e.g., BKCHCNBJ; required for swift)',
+          'BIC of the bank, with 8 or 11 characters (e.g., BKCHCNBJ; required for swift, optional for iban but required to pay it)',
       },
     ],
     listFlags: [...CURSOR_FLAGS],
@@ -3636,7 +3638,7 @@ export const resources: ResourceDef[] = [
         type: 'string',
         required: true,
         description:
-          'Currencies to convert (mx_to_usd, mx_to_cn_hk, usd_to_mx, mx_to_usdt, usdt_to_mx, mx_to_usdc, usdc_to_mx)',
+          'Currencies to convert (mx_to_usd, mx_to_cn_hk, mx_to_eur, usd_to_mx, mx_to_usdt, usdt_to_mx, mx_to_usdc, usdc_to_mx)',
       },
       {
         name: 'network',
@@ -3648,19 +3650,19 @@ export const resources: ResourceDef[] = [
         name: 'source-amount',
         type: 'integer',
         description:
-          'Amount to convert in the smallest unit of the source currency (required without target-amount; not accepted for mx_to_cn_hk)',
+          'Amount to convert in the smallest unit of the source currency (required without target-amount; not accepted for mx_to_cn_hk and mx_to_eur)',
       },
       {
         name: 'target-amount',
         type: 'integer',
         description:
-          'Amount to receive in the smallest unit of the target currency (mx_to_usd, mx_to_cn_hk and usd_to_mx; required for mx_to_cn_hk; requires beneficiary-id for mx_to_usd and mx_to_cn_hk)',
+          'Amount to receive in the smallest unit of the target currency (mx_to_usd, mx_to_cn_hk, mx_to_eur and usd_to_mx; required for mx_to_cn_hk and mx_to_eur; requires beneficiary-id except for usd_to_mx)',
       },
       {
         name: 'beneficiary-id',
         type: 'string',
         description:
-          'ID of the active cn_hk_bank beneficiary that receives the target amount (required for mx_to_cn_hk, and for mx_to_usd with target-amount)',
+          'ID of the active beneficiary that receives the target amount, cn_hk_bank or iban with a BIC for mx_to_eur (required for mx_to_cn_hk and mx_to_eur, and for mx_to_usd with target-amount)',
       },
     ],
   },
@@ -3684,7 +3686,7 @@ export const resources: ResourceDef[] = [
         name: 'beneficiary-id',
         type: 'string',
         description:
-          'ID of the active beneficiary that receives the funds (required for mx_to_usd, mx_to_cn_hk, mx_to_usdt and mx_to_usdc)',
+          'ID of the active beneficiary that receives the funds (required for mx_to_usd, mx_to_cn_hk, mx_to_eur, mx_to_usdt and mx_to_usdc; iban with a BIC for mx_to_eur)',
       },
       {
         name: 'network',
@@ -3714,7 +3716,7 @@ export const resources: ResourceDef[] = [
       {
         name: 'direction',
         type: 'string',
-        description: 'Filter by direction (mx_to_usd, mx_to_cn_hk, usd_to_mx)',
+        description: 'Filter by direction (mx_to_usd, mx_to_cn_hk, mx_to_eur, usd_to_mx)',
       },
     ],
     actions: [
@@ -3723,7 +3725,7 @@ export const resources: ResourceDef[] = [
         idempotencyKey: true,
         sdkMethod: 'cancel',
         description:
-          'Cancel a transfer that is waiting for its funds (mx_to_usd, mx_to_usdt, mx_to_usdc, usdt_to_mx, usdc_to_mx)',
+          'Cancel a transfer that is waiting for its funds (any direction except usd_to_mx)',
         confirm: true,
         successMessage: "{resource} '{id}' canceled",
       },
