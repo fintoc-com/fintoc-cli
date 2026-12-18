@@ -458,6 +458,7 @@ describe('resource registry', () => {
       const confirm = find('checkout_sessions', 'v2').actions!.find((a) => a.name === 'confirm')!
       expect(confirm.sdkMethod).toBe('confirm')
       expect(confirm.idempotencyKey).toBe(true)
+      expect(confirm.flags!.map((f) => [f.name, f.type])).toEqual([['metadata', 'map']])
     })
 
     test('account_statements uses nested sdkMethod, list only, requires account-id', () => {

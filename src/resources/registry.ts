@@ -1639,8 +1639,7 @@ export const resources: ResourceDef[] = [
       {
         name: 'set-as-default',
         type: 'string',
-        description:
-          "Make the saved payment method the customer's default (disabled, enabled; payment and setup flows only)",
+        description: "Make the saved payment method the customer's default (disabled, enabled)",
       },
       {
         name: 'success-url',
@@ -1844,6 +1843,13 @@ export const resources: ResourceDef[] = [
         idempotencyKey: true,
         sdkMethod: 'confirm',
         description: 'Charge the card submitted to a checkout session with ui-mode fields',
+        flags: [
+          {
+            name: 'metadata',
+            type: 'map',
+            description: 'Metadata to attach',
+          },
+        ],
         successMessage: "{resource} '{id}' confirmed",
       },
     ],
