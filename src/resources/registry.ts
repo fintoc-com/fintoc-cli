@@ -3703,7 +3703,8 @@ export const resources: ResourceDef[] = [
       {
         name: 'reference',
         type: 'string',
-        description: 'Reference of the transfer (up to 140 characters)',
+        description:
+          'Reference of the transfer (up to 140 characters; printable ASCII only for cn_hk_bank)',
       },
       {
         name: 'invoice-id',
