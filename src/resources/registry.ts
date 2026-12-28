@@ -3624,7 +3624,7 @@ export const resources: ResourceDef[] = [
         name: 'bic',
         type: 'string',
         description:
-          'BIC of the bank, with 8 or 11 characters (e.g., BKCHCNBJ; required for swift, optional for iban but required to pay it)',
+          'BIC of the bank, with 8 or 11 characters (e.g., BKCHCNBJ; required for swift, not accepted for local, optional for iban but required to pay it)',
       },
     ],
     listFlags: [...CURSOR_FLAGS],
