@@ -1507,6 +1507,12 @@ export const resources: ResourceDef[] = [
         in: 'query',
         description: 'Result to force in test mode: succeeded, failed or rejected',
       },
+      {
+        name: 'bank-account-ids',
+        type: 'string[]',
+        in: 'query',
+        description: 'IDs of the link accounts to refresh (default: all refreshable accounts)',
+      },
     ],
     getFlags: [
       {
