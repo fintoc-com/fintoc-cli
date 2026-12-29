@@ -25,7 +25,7 @@ Automático al mergear a `main` un PR con label de release. Toma ~3–5 min.
 `npm publish --access public --provenance` →
 [`release/finalize`](https://github.com/fintoc-com/release-action/tree/main/finalize) crea la GitHub Release.
 
-Eso dispara automáticamente `Update Homebrew tap` (`update-homebrew.yml`):
+Eso dispara automáticamente `Update Homebrew tap` (`update-homebrew.yml`), que deja dos corridas. La primera corre sobre el tag y solo lanza la segunda desde `main`, porque el environment `fin-releases`, donde va la llave de la app, solo acepta `main`. La segunda:
 
 Espera propagación de npm → descarga tarball, calcula SHA → actualiza `Formula/fintoc.rb` en [`homebrew-tap`](https://github.com/fintoc-com/homebrew-tap) → push como `fin-releases[bot]`.
 
@@ -36,4 +36,4 @@ Espera propagación de npm → descarga tarball, calcula SHA → actualiza `Form
 | Antes del push de `release/prepare`, incluido el push rechazado porque `main` se movió | Nada en el remote | Re-run del Release workflow, o dispatch manual desde el nuevo `main` |
 | `npm publish` (después del push) | Commit + tag en `main`, versión no publicada en npm | `git checkout <tag>` + `npm publish --access public` + `gh release create <tag>`. O saltarse la versión: el próximo release bumpea desde ella |
 | `release/finalize` (post-publish) | Paquete en npm + tag, sin GitHub Release | `gh release create <tag> --notes '...'` |
-| `Update Homebrew tap` | npm + tag + release OK, fórmula atrasada | Re-run del Update Homebrew (acepta `version` input para una versión específica) |
+| `Update Homebrew tap` | npm + tag + release OK, fórmula atrasada | https://github.com/fintoc-com/fintoc-cli/actions → **Update Homebrew tap** → **Run workflow** desde `main`, con la versión en `version` (ej. `0.16.1`) |

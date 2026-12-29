@@ -2,12 +2,11 @@
 # Resolve and validate the version to sync into the Homebrew formula.
 # Strips a leading "v" and refuses anything not matching x.y.z.
 #
-# Required env: RAW_VERSION (may be empty if neither workflow_dispatch input
-#               nor release event provided one), GITHUB_OUTPUT
+# Required env: RAW_VERSION, GITHUB_OUTPUT
 set -euo pipefail
 
 if [ -z "${RAW_VERSION:-}" ]; then
-  echo "::error::No version provided and no release tag in event"
+  echo "::error::No version provided"
   exit 1
 fi
 
