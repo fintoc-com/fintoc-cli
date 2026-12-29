@@ -336,7 +336,18 @@ describe('resource registry', () => {
 
     test('refresh_intents create declares its flags as query params', () => {
       const refreshIntents = find('refresh_intents', 'v1')
-      expect(refreshIntents.createFlags!.map((f) => f.in)).toEqual(['query', 'query', 'query'])
+      expect(refreshIntents.createFlags!.map((f) => f.in)).toEqual([
+        'query',
+        'query',
+        'query',
+        'query',
+      ])
+    })
+
+    test('refresh_intents create takes bank-account-ids as a list', () => {
+      const refreshIntents = find('refresh_intents', 'v1')
+      const flag = refreshIntents.createFlags!.find((f) => f.name === 'bank-account-ids')!
+      expect(flag.type).toBe('string[]')
     })
 
     test('disputes create_document uploads the file inside the body', () => {
