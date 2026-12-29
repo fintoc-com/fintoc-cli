@@ -6,20 +6,34 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Versión a sincronizar (default: último release publicado)'
-        required: false
+        description: 'Versión a sincronizar (x.y.z)'
+        required: true
         type: string
 
 jobs:
-  update:
+  dispatch-from-main:
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Run this workflow from main for the published version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh workflow run update-homebrew.yml --repo "$GITHUB_REPOSITORY" --ref main --raw-field version="$TAG"
+
+  update:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: fin-releases
     steps:
       - uses: actions/checkout@v4
 
       - name: Resolve version
         id: ver
         env:
-          RAW_VERSION: ${{ inputs.version || github.event.release.tag_name }}
+          RAW_VERSION: ${{ inputs.version }}
         run: ./.github/scripts/update-homebrew/resolve-version.sh
 
       - name: Wait for npm publish
