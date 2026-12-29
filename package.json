@@ -36,7 +36,7 @@
     "es-toolkit": "^1.46.1",
     "fintoc": "^1.36.0",
     "smol-toml": "^1.9.0",
-    "ws": "^8.20.0",
+    "ws": "^8.23.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
