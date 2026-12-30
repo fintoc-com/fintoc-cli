@@ -299,6 +299,8 @@ If you have any feedback, [open an issue](https://github.com/fintoc-com/fintoc-c
 
 ## Contributing
 
+From the repository root, run `make` to list commands offline. With Node.js ^22.13.0 or >=24 and npm, run `make setup` to install dependencies, then `make test-file FILE=src/__tests__/index.test.ts` to build the CLI and check its help output. These steps require no Fintoc login or local services. The npm scripts also work directly.
+
 See [Developing the Fintoc CLI](../../wiki/developing-the-fintoc-cli) for more info on how to make contributions to this project.
 
 ## License

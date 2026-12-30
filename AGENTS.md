@@ -6,11 +6,13 @@
 - Runtime deps: commander, fintoc, smol-toml, @inquirer/prompts, es-toolkit, ws, zod
 
 ## Commands
-- `npm run build` — build to dist/
-- `npm run test` — run tests (requires build first)
-- `npm run lint` — ESLint + Prettier check
-- `npm run lint:fix` — auto-fix lint + format
-- `npm run typecheck` — type-check without emitting
+- `make` — list local commands offline
+- `make setup` — install locked dependencies with npm (Node.js ^22.13.0 or >=24)
+- `make build` — build to dist/
+- `make test-file FILE=src/__tests__/index.test.ts` — build and run one test file
+- `make lint` — ESLint + Prettier check
+- `make lint-fix` — auto-fix lint + format
+- `make typecheck` — type-check without emitting
 
 ## Structure
 - `src/index.ts` — entry point, Commander setup
