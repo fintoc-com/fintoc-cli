@@ -21,8 +21,10 @@ for file in '' src --help src/index.ts src/__tests__/missing.test.ts; do
 done
 test ! -e "$bin/npm.log"
 
+make setup
 make test-file FILE=src/__tests__/index.test.ts
 diff -u "$bin/npm.log" - <<'EXPECTED'
+ci --engine-strict --include=dev
 run build
 test -- src/__tests__/index.test.ts
 EXPECTED

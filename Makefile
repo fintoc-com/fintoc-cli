@@ -2,7 +2,7 @@
 
 help:
 	@printf '%s\n' \
-	  'make setup           Install locked dependencies (Node.js ^22.13.0 or >=24, npm, MODE=deps is equivalent)' \
+	  'make setup           Install locked dependencies (Node.js ^22.13.0 or >=24, npm)' \
 	  'make teardown        Report cleanup status and keep local dependencies' \
 	  'make build           Bundle the CLI' \
 	  'make test            Build and run all tests' \
