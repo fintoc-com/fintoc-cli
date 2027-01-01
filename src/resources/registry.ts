@@ -3090,7 +3090,7 @@ export const resources: ResourceDef[] = [
             name: 'resource-type',
             type: 'string[]',
             description:
-              'Filter by resource type (adjustment, chargeback, chargeback_adjustment, payment_intent, refund, refund_adjustment)',
+              'Filter by resource type (adjustment, chargeback, chargeback_adjustment, guarantee_release, guarantee_retention, payment_intent, refund, refund_adjustment)',
           },
         ],
         priorityColumns: ['id', 'resource_type', 'resource_id', 'amount', 'fee', 'net'],
